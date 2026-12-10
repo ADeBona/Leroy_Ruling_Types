@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this tool, please cite it, and cite Sautel's répertoire for the ruling types."
+title: "Leroy ruling types: build, check and look up Leroy–Sautel ruling codes"
+authors:
+  - family-names: De Bona
+    given-names: Alessio
+repository-code: "https://github.com/ADeBona/Leroy_Ruling_Types"
+url: "https://adebona.github.io/Leroy_Ruling_Types/"
+license: MIT
+references:
+  - type: book
+    title: "Répertoire de réglures dans les manuscrits grecs sur parchemin"
+    authors:
+      - family-names: Sautel
+        given-names: Jacques-Hubert
+    publisher:
+      name: Brepols
+    year: 1995
+    collection-title: Bibliologia
+    collection-number: 13
+  - type: article
+    title: "Pour décrire les schémas de réglure. Une méthode de notation symbolique applicable aux manuscrits latins (et autres)"
+    authors:
+      - family-names: Muzerelle
+        given-names: Denis
+    journal: Quinio
+    volume: 1
+    year: 1999
+    start: 123
+    end: 170

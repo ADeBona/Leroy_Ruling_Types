@@ -1,0 +1,31 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/test_leroy.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python decoder agrees with the JavaScript one
+        run: |
+          python - <<'PY'
+          import json, sys
+          sys.path.insert(0, 'tools')
+          from leroy_codes import parse, decode_verticals, decode_horizontals
+          out = {}
+          for e in json.load(open('data/catalogue.json')):
+              d = parse(e['code']); V = decode_verticals(d); H = decode_horizontals(d)
+              out[e['code']] = {'lm': V[0], 'L': V[1], 'medflat': V[2], 'R': V[3], 'rm': V[4], 'top': H[0], 'bot': H[1]}
+          json.dump(out, open('/tmp/py_struct.json', 'w'))
+          PY
+          node tests/test_leroy.mjs | grep "parity: 0"

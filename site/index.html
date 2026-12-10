@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leroy ruling types</title>
+<meta name="description" content="Build, check and look up the ruling types of Greek parchment manuscripts in the Leroy–Sautel codification, with Muzerelle's formula and Lake's references.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="title">
+    <h1>Leroy ruling types</h1>
+    <p>Ruling patterns of Greek parchment manuscripts in the codification of J. Leroy and J.-H. Sautel. Draw the lines you see, check a code, or look a type up in the répertoire.</p>
+  </div>
+  <nav aria-label="Sections">
+    <a href="#build" data-view="build">Build</a>
+    <a href="#check" data-view="check">Check a code</a>
+    <a href="#catalogue" data-view="catalogue">Répertoire</a>
+    <a href="#about" data-view="about">Sources</a>
+  </nav>
+</header>
+
+<main>
+  <!-- BUILD -->
+  <section id="view-build" class="view" hidden>
+    <div class="build">
+      <figure class="leaf-wrap">
+        <div id="editor" class="editor" aria-label="Page with every possible ruling line. Select a line to rule it."></div>
+        <figcaption>Recto, fold on the left. Faint lines are every place a line can be ruled: select one to rule it, select it again to remove it. Lines in the same small group are serrée (double, triple).</figcaption>
+      </figure>
+
+      <div class="panel">
+        <div class="result">
+          <span class="label">Leroy code</span>
+          <output id="b-code" class="code">20C1</output>
+          <div id="b-status" class="status"></div>
+          <dl class="equiv">
+            <dt>Muzerelle</dt><dd id="b-fau"></dd>
+            <dt>Lake</dt><dd id="b-lake">–</dd>
+          </dl>
+          <div id="b-attested" class="attested"></div>
+        </div>
+
+        <fieldset>
+          <legend>Layout</legend>
+          <div class="seg" role="radiogroup" aria-label="Columns">
+            <label><input type="radio" name="cols" value="1" checked> Full page</label>
+            <label><input type="radio" name="cols" value="2"> Two columns</label>
+            <label><input type="radio" name="cols" value="3"> Three columns</label>
+          </div>
+          <label class="check"><input type="checkbox" id="b-half"> Ruled for two columns, written partly at full width (1/2)</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Rectrices</legend>
+          <div class="row">
+            <label>From <select id="b-start">
+              <option value="edge">the fold</option>
+              <option value="LJ">the left justification</option>
+              <option value="LM">a line in the left margin</option>
+            </select></label>
+            <label>to <select id="b-end"></select></label>
+          </div>
+          <label class="check"><input type="checkbox" id="b-break"> Interrupted at the intercolumn</label>
+          <p class="hint" id="b-ext-hint"></p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Marginal horizontals run</legend>
+          <div class="row">
+            <label>Top <select id="b-mtop"></select></label>
+            <label>Bottom <select id="b-mbot"></select></label>
+          </div>
+          <label>Inside one margin <select id="b-mix">
+            <option value="">all lines alike</option>
+            <option value="AB">outermost across the page, the others to a marginal vertical (AB)</option>
+            <option value="AC">outermost across the page, the others to the justification (AC)</option>
+            <option value="BC">outermost to a marginal vertical, the others to the justification (BC)</option>
+          </select></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Rectrices: number and length</legend>
+          <label>Special type <select id="b-special">
+            <option value="">none: one rectrice per line, all alike</option>
+            <optgroup label="Longer rectrices (P, Q)">
+              <option>P1a</option><option>P1b</option><option>P2</option><option>P2a</option><option>P2b</option>
+              <option>P3c</option><option>P3d</option><option>P4</option><option>P5d</option><option>P6</option>
+              <option>PB2</option><option>PC2</option><option>PD2</option><option>PI2</option><option>Q6</option>
+            </optgroup>
+            <optgroup label="Number of rectrices">
+              <option value="T">T: two rectrices per written line</option>
+              <option value="U">U: no rectrices</option>
+              <option value="V">V: only two rectrices</option>
+              <option value="W">W: only three rectrices</option>
+              <option value="W4">W4: only four rectrices</option>
+              <option value="W5">W5: only five rectrices</option>
+              <option value="X">X: one written line in two on a rectrice</option>
+              <option value="X2">X2: one in three</option>
+              <option value="Xa">Xa: as X, extra line at the top</option>
+              <option value="Xb">Xb: as X, extra line at the bottom</option>
+              <option value="Xab">Xab: as X, extra lines at both ends</option>
+              <option value="Y">Y: two on rectrices, one free</option>
+              <option value="Z">Z: three on rectrices, one free</option>
+            </optgroup>
+          </select></label>
+        </fieldset>
+
+        <div class="actions">
+          <button type="button" id="b-reset">Clear page</button>
+          <button type="button" id="b-copy">Copy code</button>
+          <a id="b-tocheck" href="#check">Read this code</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECK -->
+  <section id="view-check" class="view" hidden>
+    <div class="check-view">
+      <div class="check-input">
+        <label for="c-input" class="label">Leroy code</label>
+        <input id="c-input" class="code-input" autocomplete="off" spellcheck="false" placeholder="e.g. 44C2s, K 34C2, P2 32C1">
+        <div id="c-status" class="status"></div>
+        <div id="c-actions" class="actions"></div>
+      </div>
+      <div class="check-body">
+        <div id="c-drawing" class="drawing"></div>
+        <div>
+          <table id="c-explain" class="explain"></table>
+          <dl class="equiv" id="c-equiv"></dl>
+          <div id="c-attested" class="attested"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOGUE -->
+  <section id="view-catalogue" class="view" hidden>
+    <div class="cat-tools">
+      <label>Find <input id="k-filter" spellcheck="false" autocomplete="off" placeholder="code or part of it: 44C2, K , P2 "></label>
+      <label>Show <select id="k-kind">
+        <option value="all">all types</option>
+        <option value="normal">normal types</option>
+        <option value="special">special types</option>
+        <option value="notes">types with a note</option>
+      </select></label>
+      <label>Order <select id="k-sort">
+        <option value="book">as in the répertoire</option>
+        <option value="freq">most manuscripts first</option>
+      </select></label>
+      <span id="k-count" class="count"></span>
+    </div>
+    <ol id="k-grid" class="grid"></ol>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="view-about" class="view prose" hidden></section>
+</main>
+
+<dialog id="detail">
+  <div class="detail">
+    <div id="d-drawing" class="drawing"></div>
+    <div class="detail-text">
+      <h2 id="d-code" class="code"></h2>
+      <p id="d-where" class="where"></p>
+      <dl class="equiv" id="d-equiv"></dl>
+      <table id="d-explain" class="explain"></table>
+      <div id="d-notes" class="notes"></div>
+      <div class="actions">
+        <button type="button" id="d-build">Open in Build</button>
+        <button type="button" id="d-close">Close</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<footer class="foot">
+  <p>After J.-H. Sautel, <cite>Répertoire de réglures dans les manuscrits grecs sur parchemin</cite> (Turnhout, Brepols, 1995), based on the card index of J. Leroy. Not affiliated with the publisher. Code by Alessio De Bona, MIT licence.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
